@@ -58,7 +58,7 @@ const ColumnRigth = ({ isSubscribed }) => {
           >
             Con tu <b>suscripción activa</b> obtienes acceso ilimitado a todo
             nuestro catálogo de educación, masterclasses exclusivas, y tu pase
-            directo y asegurado para la rifa mensual de{" "}
+            directo y asegurado para la premiación mensual de{" "}
             <b>El Salón de tus Sueños</b>.
           </Typography>
 

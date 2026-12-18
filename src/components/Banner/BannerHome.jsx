@@ -94,8 +94,8 @@ const BannerHome = () => {
             fontSize: { xs: "0.9rem", md: "0.95rem" },
           }}
         >
-          Participa en rifas mensuales y haz crecer tu negocio de belleza hoy
-          mismo.
+          Participa en la premiación mensual y haz crecer tu negocio de belleza
+          hoy mismo.
         </Typography>
       </Box>
 

@@ -13,7 +13,7 @@ const TEXTO = "#5A4650";
 const beneficios = [
   [<SchoolOutlinedIcon />, "Cursos exclusivos"],
   [<VideocamOutlinedIcon />, "Clases en vivo"],
-  [<CardGiftcardOutlinedIcon />, "Rifas mensuales"],
+  [<CardGiftcardOutlinedIcon />, "Premios mensuales"],
 ];
 
 const HeroDescription = () => {
@@ -58,7 +58,7 @@ const HeroDescription = () => {
       }}
     >
       <Typography
-        component="h2"
+        component='h2'
         sx={{
           color: TINTA,
           fontWeight: 800,

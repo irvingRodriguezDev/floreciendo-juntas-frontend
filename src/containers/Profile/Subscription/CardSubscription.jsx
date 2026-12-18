@@ -5,6 +5,7 @@ import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
 import FormatDate from "../../../utils/FormatDate";
 import { MethodPost } from "../../../config/Service";
 import Swal from "sweetalert2";
+import clienteAxios from "../../../config/Axios";
 
 const PRIMARY_PINK = "#E53888";
 const TEXT_COLOR = "#4A4A4A";
@@ -16,7 +17,7 @@ const SubscriptionCard = ({
   refreshUser,
 }) => {
   const [reactivating, setReactivating] = useState(false);
-
+  const [loadingPortal, setLoadingPortal] = useState(false);
   const handleReactivate = async () => {
     try {
       setReactivating(true);
@@ -42,6 +43,29 @@ const SubscriptionCard = ({
     }
   };
 
+  const handleUpdatePayment = async () => {
+    try {
+      setLoadingPortal(true);
+      const { data } = await clienteAxios.post("/billing/portal", {
+        returnUrl: window.location.href,
+      });
+
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch (error) {
+      console.error("Error al redirigir al portal:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Ocurrió un inconveniente",
+        text: "No pudimos conectar con el sistema de pagos. Por favor intenta de nuevo.",
+        confirmButtonColor: "#E53888",
+      });
+    } finally {
+      setLoadingPortal(false);
+    }
+  };
+
   return (
     <Paper
       elevation={0}
@@ -59,11 +83,33 @@ const SubscriptionCard = ({
         overflow: "hidden",
       }}
     >
-      <Box display='flex' alignItems='center' mb={2}>
-        <SpaOutlinedIcon sx={{ color: PRIMARY_PINK, fontSize: 42, mr: 1.5 }} />
+      <Box
+        display='flex'
+        alignItems='center'
+        justifyContent='space-between'
+        mb={2}
+      >
         <Typography variant='h5' sx={{ color: PRIMARY_PINK, fontWeight: 800 }}>
+          <SpaOutlinedIcon
+            sx={{ color: PRIMARY_PINK, fontSize: 42, mr: 1.5 }}
+          />{" "}
           Tu Suscripción
         </Typography>
+        <Button
+          variant='contained'
+          onClick={handleUpdatePayment}
+          disabled={loadingPortal}
+          sx={{
+            bgcolor: PRIMARY_PINK,
+            borderRadius: "20px",
+            textTransform: "none",
+            "&:hover": {
+              bgcolor: "#D82E7A",
+            },
+          }}
+        >
+          Actualizar método de pago
+        </Button>
       </Box>
 
       {/* ESTATUS */}

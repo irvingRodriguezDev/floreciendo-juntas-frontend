@@ -4,11 +4,9 @@ import BannerHome from "../../components/Banner/BannerHome";
 import NewCourses from "../../components/courses/newCourses/NewCourses";
 import Lives from "../../components/Home/Lives";
 import TopCourses from "../../components/courses/topCourses/TopCourses";
-import LatestWinners from "../winners/LatestWinners";
 import Systems from "../Systems/Systems";
 import RifaSalonSuenos from "../../components/Raffle/Raffle";
 import SocialLinks from "../../components/SocialLinks/SocialLinks";
-import Snowfall from "react-snowfall";
 import WhyChooseUsSection from "../../components/WhyChose/WhyChoseUsSection";
 
 const Home = () => {

@@ -38,7 +38,7 @@ const BannerMarquee = () => {
             textTransform: "uppercase",
           }}
         >
-          • Rifa exclusiva con tu membresía activa •
+          • Premiación exclusiva con tu membresía activa •
         </Typography>
       </Marquee>
     </Box>
