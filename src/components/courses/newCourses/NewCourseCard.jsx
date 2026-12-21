@@ -96,7 +96,7 @@ const NewCourseCard = ({ course, hasProgress }) => {
           />
 
           {/* Badge Flotante de Publicación (Efecto Cristal) */}
-          <Box
+          {/* <Box
             sx={{
               position: "absolute",
               top: 10,
@@ -126,7 +126,7 @@ const NewCourseCard = ({ course, hasProgress }) => {
             >
               {dayjs(course.createdAt).fromNow()}
             </Typography>
-          </Box>
+          </Box> */}
         </Box>
 
         {/* CONTENIDO DE LA TARJETA */}

@@ -66,6 +66,9 @@ const SubscriptionCard = ({
     }
   };
 
+  const showUpdatePaymentMethod =
+    subscription.status === "active" || subscription.status === "past_due";
+
   return (
     <Paper
       elevation={0}
@@ -95,21 +98,25 @@ const SubscriptionCard = ({
           />{" "}
           Tu Suscripción
         </Typography>
-        <Button
-          variant='contained'
-          onClick={handleUpdatePayment}
-          disabled={loadingPortal}
-          sx={{
-            bgcolor: PRIMARY_PINK,
-            borderRadius: "20px",
-            textTransform: "none",
-            "&:hover": {
-              bgcolor: "#D82E7A",
-            },
-          }}
-        >
-          Actualizar método de pago
-        </Button>
+        {showUpdatePaymentMethod && (
+          <>
+            <Button
+              variant='contained'
+              onClick={handleUpdatePayment}
+              disabled={loadingPortal}
+              sx={{
+                bgcolor: PRIMARY_PINK,
+                borderRadius: "20px",
+                textTransform: "none",
+                "&:hover": {
+                  bgcolor: "#D82E7A",
+                },
+              }}
+            >
+              Actualizar método de pago
+            </Button>
+          </>
+        )}
       </Box>
 
       {/* ESTATUS */}
